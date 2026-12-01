@@ -7,7 +7,7 @@
 %endif
 
 Name:		neovim
-Version:	0.12.6
+Version:	0.12.7
 Release:	1
 Summary:	Vim-fork focused on extensibility and usability
 Group:		Editors
@@ -132,6 +132,35 @@ test -s "$NLUA0_HOST_SO"
 
 %build -p
 export HOSTNAME=abf.openmandriva.org
+
+%pgo
+nvim=
+for cand in ./_OMV_rpm_build/bin/nvim ./build/bin/nvim; do
+	if [ -x "$cand" ]; then
+		nvim=$cand
+		break
+	fi
+done
+if [ -z "$nvim" ]; then
+	echo "PGO: instrumented nvim not found" >&2
+	find . -type f -name nvim || true
+	exit 1
+fi
+train=$(mktemp -d)
+trap 'rm -rf "$train"' EXIT
+export HOME="$train"
+export XDG_CONFIG_HOME="$train/cfg"
+export XDG_DATA_HOME="$train/data"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
+printf 'alpha\nbeta\ngamma\ndelta\n' > "$train/sample.txt"
+"$nvim" --headless -u NONE -i NONE -n \
+	"+call setline(1, ['one', 'two', 'three'])" \
+	"+write $train/out.txt" \
+	+quit
+"$nvim" --headless -u NONE -i NONE -n "$train/sample.txt" \
+	"+sort" \
+	"+write $train/sorted.txt" \
+	+quit
 
 %install -a
 install -p -m 644 %SOURCE1 %{buildroot}%{_datadir}/nvim/sysinit.vim
