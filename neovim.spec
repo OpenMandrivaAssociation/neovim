@@ -159,8 +159,8 @@ printf 'alpha\nbeta\ngamma\ndelta\n' > "$train/sample.txt"
 	+quit
 "$nvim" --headless -u NONE -i NONE -n "$train/sample.txt" \
 	"+sort" \
-	"+write $train/sorted.txt" \
-	+quit
+	"+write" \
+	"+quit"
 
 %install -a
 install -p -m 644 %SOURCE1 %{buildroot}%{_datadir}/nvim/sysinit.vim
