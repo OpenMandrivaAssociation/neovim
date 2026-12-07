@@ -47,14 +47,12 @@ Requires:	%{name}-data >= %{version}-%{release}
 Requires:	luajit
 Requires:	luajit-lpeg
 Requires:	luajit-mpack
-# To avoid explicit-lib-dependency from rpmlint
-Requires: 	%{_libdir}/tree_sitter/c.so
-Requires: 	%{_libdir}/tree_sitter/lua.so
-Requires: 	%{_libdir}/tree_sitter/markdown.so
-Requires: 	%{_libdir}/tree_sitter/markdown_inline.so
-Requires: 	%{_libdir}/tree_sitter/query.so
-Requires: 	%{_libdir}/tree_sitter/vim.so
-Requires: 	%{_libdir}/tree_sitter/vimdoc.so
+Requires:   %{_lib}tree-sitter-c
+Requires:   %{_lib}tree-sitter-lua
+Requires:   %{_lib}tree-sitter-markdown
+Requires:   %{_lib}tree-sitter-query
+Requires:   %{_lib}tree-sitter-vim 
+Requires:   %{_lib}tree-sitter-vimdoc
 Recommends:	xclip
 Recommends:	python%{pyver}dist(pynvim)
 Provides:   %{_lib}nvim = %{version}-%{release}
