@@ -8,10 +8,10 @@
 
 Name:		neovim
 Version:	0.12.7
-Release:	1
+Release:	2
 Summary:	Vim-fork focused on extensibility and usability
 Group:		Editors
-License:	ASL 2.0
+License:	Apache-2.0 AND Vim
 URL:		https://neovim.io/
 Source0:	https://github.com/neovim/neovim/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        sysinit.vim
@@ -35,12 +35,12 @@ BuildRequires:	pkgconfig(termkey)
 BuildRequires:	pkgconfig(vterm)
 BuildRequires:	pkgconfig(jemalloc)
 BuildRequires:	pkgconfig(libbsd)
-BuildRequires:	pkgconfig(tree-sitter)
+BuildRequires:	pkgconfig(tree-sitter) >= 0.26
 BuildRequires:  pkgconfig(tree-sitter-c)
 BuildRequires:  pkgconfig(tree-sitter-lua)
 BuildRequires:  pkgconfig(tree-sitter-markdown)
 BuildRequires:  pkgconfig(tree-sitter-query)
-BuildRequires:  pkgconfig(tree-sitter-vim)
+BuildRequires:  %{_lib}tree-sitter-vim
 BuildRequires:  pkgconfig(tree-sitter-vimdoc)
 BuildRequires:	pkgconfig(libutf8proc)
 Requires:	%{name}-data >= %{version}-%{release}
@@ -53,7 +53,6 @@ Requires:   %{_lib}tree-sitter-markdown
 Requires:   %{_lib}tree-sitter-query
 Requires:   %{_lib}tree-sitter-vim 
 Requires:   %{_lib}tree-sitter-vimdoc
-Requires:	libluv
 Recommends:	xclip
 Recommends:	python%{pyver}dist(pynvim)
 Provides:   %{_lib}nvim = %{version}-%{release}
@@ -174,15 +173,23 @@ install -d %{buildroot}%{_libdir}/tree_sitter
 mkdir -p  %{buildroot}%{_libdir}/tree_sitter
 ln -s -r  %{buildroot}%{_libdir}/tree_sitter    %{buildroot}%{_datadir}/nvim/runtime/parser
 
+# Eliminate duplicate files
+hardlink %{buildroot}%{_datadir}/nvim/runtime/ftplugin
+hardlink %{buildroot}%{_datadir}/locale
+
 %find_lang nvim
 
 %files
+%license LICENSE.txt
 %doc CONTRIBUTING.md README.md
 %{_bindir}/vi
 %{_bindir}/nvim
 %{_mandir}/man1/nvim.1*
 %{_datadir}/applications/nvim.desktop
 %{_datadir}/icons/*/*/*/nvim.*
+# To avoid dangling-relative-symlink from rpmlint
+%{_datadir}/nvim/runtime/parser
 
 %files data -f nvim.lang
+%exclude %{_datadir}/nvim/runtime/parser
 %{_datadir}/nvim
