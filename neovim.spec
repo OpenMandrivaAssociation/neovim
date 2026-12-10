@@ -181,7 +181,7 @@ ln -s -r  %{buildroot}%{_libdir}/tree_sitter    %{buildroot}%{_datadir}/nvim/run
 %{_bindir}/vi
 %{_bindir}/nvim
 %{_mandir}/man1/nvim.1*
-%{_datadir}/applications/nvim.desktop
+%{_datadir}/applications/org.neovim.nvim.desktop
 %{_datadir}/icons/*/*/*/nvim.*
 
 %files data -f nvim.lang
